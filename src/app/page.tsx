@@ -12,6 +12,7 @@ import { UmlDiagram } from "@/components/UmlDiagram";
 import { ARCH_LESSONS } from "@/data/arch";
 import { COURSE_LIST } from "@/data/courses";
 import { PATTERNS } from "@/data/patterns";
+import { SD_LESSONS } from "@/data/sd";
 import { buildViz } from "@/lib/ml/viz";
 import { ORGANIZATION, SITE, absoluteUrl, pageMetadata } from "@/lib/site";
 
@@ -64,6 +65,13 @@ export default function Home() {
         diagram={ARCH_LESSONS.find((l) => l.slug === "event-driven")!.diagram}
         id="home-arch"
         title="Sơ đồ Event-Driven"
+      />
+    ),
+    "system-design": (
+      <ArchDiagram
+        diagram={SD_LESSONS.find((l) => l.slug === "news-feed")!.diagram}
+        id="home-sd"
+        title="Sơ đồ News Feed"
       />
     ),
     ml: (

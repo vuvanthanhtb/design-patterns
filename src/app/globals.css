@@ -55,6 +55,9 @@
   --cat-arch-app: #5fae57;
   --cat-arch-distributed: #7c63d0;
   --cat-arch-data: #e8834d;
+  --cat-sd-blocks: #5fae57;
+  --cat-sd-data: #7c63d0;
+  --cat-sd-cases: #e8834d;
 
   /* Màu gói tin trong sơ đồ kiến trúc */
   --hop-request: #d0683a;

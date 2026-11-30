@@ -6,10 +6,11 @@
 import { ARCH_GROUPS, ARCH_LESSONS } from "./arch";
 import { CATEGORY_INFO } from "./meta";
 import { ML_GROUPS, ML_LESSONS } from "./ml/lessons";
+import { SD_GROUPS, SD_LESSONS } from "./sd";
 import { NAV_INDEX } from "./nav";
 
 /** Sổ đăng ký các khoá học — dùng cho sidebar, header, tìm kiếm, sitemap. */
-export type CourseId = "patterns" | "architecture" | "ml";
+export type CourseId = "patterns" | "architecture" | "system-design" | "ml";
 
 export interface CourseItem {
   slug: string;
@@ -87,6 +88,31 @@ export const COURSES: Record<CourseId, Course> = {
       progressKey: `arch:${l.slug}`,
     })),
   },
+  "system-design": {
+    id: "system-design",
+    title: "System Design",
+    short: "Thiết kế hệ thống",
+    tagline:
+      "12 bài thiết kế hệ thống lớn: cân bằng tải, cache, sharding, CAP và các bài toán thực tế.",
+    overview: "/system-design",
+    cheatsheet: "/system-design/cheatsheet",
+    languages: "TypeScript · Java",
+    groups: (["blocks", "data", "cases"] as const).map((g) => ({
+      id: `sd-${g}`,
+      label: SD_GROUPS[g].vi,
+      color: `var(--cat-sd-${g})`,
+    })),
+    items: SD_LESSONS.map((l, i) => ({
+      slug: l.slug,
+      name: l.name,
+      viName: l.viName,
+      group: `sd-${l.group}`,
+      intent: l.intent,
+      num: String(i + 1).padStart(2, "0"),
+      href: `/system-design/${l.slug}`,
+      progressKey: `sd:${l.slug}`,
+    })),
+  },
   ml: {
     id: "ml",
     title: "Machine Learning",
@@ -115,19 +141,30 @@ export const COURSES: Record<CourseId, Course> = {
   },
 };
 
-/** Thứ tự hiển thị: 01 Design Patterns · 02 Architecture Patterns · 03 Machine Learning. */
-export const COURSE_LIST = [COURSES.patterns, COURSES.architecture, COURSES.ml];
+/**
+ * Thứ tự hiển thị: 01 Design Patterns · 02 Architecture Patterns · 03 System Design ·
+ * Machine Learning luôn đứng cuối.
+ */
+export const COURSE_LIST = [
+  COURSES.patterns,
+  COURSES.architecture,
+  COURSES["system-design"],
+  COURSES.ml,
+];
 
 /** Khoá học ứng với đường dẫn hiện tại (mặc định: Design Patterns). */
 export function courseFromPath(path: string): Course {
   const seg = path.split("/")[1];
   if (seg === "ml") return COURSES.ml;
   if (seg === "architecture") return COURSES.architecture;
+  if (seg === "system-design") return COURSES["system-design"];
   return COURSES.patterns;
 }
 
 /** Slug bài học đang mở, nếu có. */
 export function lessonFromPath(path: string): string | null {
-  const m = path.match(/^\/(?:patterns|architecture|ml)\/([^/]+)$/);
+  const m = path.match(
+    /^\/(?:patterns|architecture|system-design|ml)\/([^/]+)$/,
+  );
   return m && m[1] !== "cheatsheet" ? m[1] : null;
 }

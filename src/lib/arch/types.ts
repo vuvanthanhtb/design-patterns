@@ -90,11 +90,12 @@ export interface ArchStep {
   ghost?: string[];
 }
 
-export interface ArchLesson {
+/** Bài học dạng "sơ đồ hệ thống có luồng chạy" — dùng chung cho khoá Kiến trúc và System Design. */
+export interface ArchLesson<G extends string = ArchGroup> {
   slug: string;
   name: string;
   viName: string;
-  group: ArchGroup;
+  group: G;
   intent: string;
   analogy: string;
   problem: string;
@@ -106,4 +107,18 @@ export interface ArchLesson {
   related: string[];
   diagram: ArchDiagram;
   flow: ArchStep[];
+}
+
+/** Cấu hình khoá học dùng trình phát này (Kiến trúc, System Design…). */
+export interface FlowCourse {
+  /** Đường dẫn gốc của khoá, vd "/architecture". */
+  base: string;
+  /** Tiền tố khoá lưu tiến độ, vd "arch". */
+  progress: string;
+  /** Tiền tố lớp màu nhóm, vd "arch" → .cat-arch-<group>. */
+  cat: string;
+  /** Tên khoá trong nút hoàn thành. */
+  doneLabel: string;
+  /** Tiền tố tiêu đề sơ đồ. */
+  diagramTitle: string;
 }

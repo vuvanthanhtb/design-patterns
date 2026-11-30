@@ -16,9 +16,9 @@ const rawUrl =
 
 export const SITE = {
   name: "Học trực quan",
-  title: "Học trực quan: Design Patterns, Kiến trúc, Machine Learning",
+  title: "Học trực quan: Design Patterns, Kiến trúc, System Design, ML",
   description:
-    "3 khoá học lập trình bằng sơ đồ động: 23 mẫu thiết kế GoF, 14 mẫu kiến trúc, 11 thuật toán Machine Learning. Code TypeScript, Java, Python chạy thật.",
+    "4 khoá học bằng sơ đồ động: 23 mẫu GoF, 14 mẫu kiến trúc, 12 bài System Design, 11 thuật toán ML. Code TypeScript, Java, Python chạy thật.",
   /** Ngày cập nhật nội dung — dùng cho sitemap và dateModified. */
   updated: "2026-11-29",
   url: rawUrl.replace(/\/+$/, ""),
@@ -39,6 +39,10 @@ export const SITE = {
     "architecture patterns",
     "mẫu kiến trúc",
     "microservices",
+    "system design",
+    "thiết kế hệ thống",
+    "load balancer",
+    "sharding",
     "machine learning",
     "học máy",
     "scikit-learn",

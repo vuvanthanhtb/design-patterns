@@ -39,6 +39,9 @@ const CAT_BG: Record<string, string> = {
   "arch-app": C.green,
   "arch-distributed": C.violet,
   "arch-data": C.orange,
+  "sd-blocks": C.green,
+  "sd-data": C.violet,
+  "sd-cases": C.orange,
 };
 
 interface OgProps {

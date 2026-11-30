@@ -6,6 +6,7 @@
 import type { MetadataRoute } from "next";
 import { ARCH_LESSONS } from "@/data/arch";
 import { ML_LESSONS } from "@/data/ml";
+import { SD_LESSONS } from "@/data/sd";
 import { PATTERNS } from "@/data/patterns";
 import { absoluteUrl, SITE } from "@/lib/site";
 
@@ -25,6 +26,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/architecture/cheatsheet"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: absoluteUrl("/system-design"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/system-design/cheatsheet"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -50,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
       images: [absoluteUrl(`/architecture/${l.slug}/og.png`)],
+    })),
+    ...SD_LESSONS.map((l) => ({
+      url: absoluteUrl(`/system-design/${l.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      images: [absoluteUrl(`/system-design/${l.slug}/og.png`)],
     })),
     ...ML_LESSONS.map((l) => ({
       url: absoluteUrl(`/ml/${l.slug}`),

@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import type { ArchLesson } from "@/lib/arch/types";
+import type { ArchLesson, FlowCourse } from "@/lib/arch/types";
 import type { ExampleCode } from "@/lib/types";
 import { useLessonController } from "@/lib/useLessonController";
 import { useWideStage } from "@/lib/useWideStage";
@@ -52,8 +52,17 @@ const HOP_LABEL: Record<string, string> = {
   compensate: "bù trừ",
 };
 
+export const ARCH_COURSE: FlowCourse = {
+  base: "/architecture",
+  progress: "arch",
+  cat: "arch",
+  doneLabel: "khoá kiến trúc",
+  diagramTitle: "Sơ đồ kiến trúc",
+};
+
 interface Props {
-  lesson: ArchLesson;
+  lesson: ArchLesson<string>;
+  course?: FlowCourse;
   example: ExampleCode;
   groupLabel: string;
   groupNum: string;
@@ -64,6 +73,7 @@ interface Props {
 
 export function ArchLessonPlayer({
   lesson: l,
+  course = ARCH_COURSE,
   example,
   groupLabel,
   groupNum,
@@ -109,7 +119,7 @@ export function ArchLessonPlayer({
     labels,
     holdMs,
     replayFrom: 2,
-    progressKey: `arch:${l.slug}`,
+    progressKey: `${course.progress}:${l.slug}`,
   });
   const { wide, toggle: toggleWide } = useWideStage();
 
@@ -123,7 +133,7 @@ export function ArchLessonPlayer({
   const showsDiagram =
     cur.kind === "structure" || cur.kind === "flow" || cur.kind === "recap";
   const [badge, badgeClass] = BADGE[cur.kind];
-  const title = `Sơ đồ kiến trúc — ${l.name}`;
+  const title = `${course.diagramTitle} — ${l.name}`;
 
   return (
     <div
@@ -149,7 +159,7 @@ export function ArchLessonPlayer({
               <IconClock size={12} />
               {Math.max(5, steps.length + 2)} phút
             </span>
-            <span className={`chip chip-cat cat-arch-${l.group}`}>
+            <span className={`chip chip-cat cat-${course.cat}-${l.group}`}>
               <IconLayers size={12} />
               {groupLabel}
             </span>
@@ -268,7 +278,7 @@ export function ArchLessonPlayer({
                 <div className="diagram-wrap">
                   <ArchDiagram
                     diagram={l.diagram}
-                    id={`arch-${l.slug}`}
+                    id={`${course.progress}-${l.slug}`}
                     title={title}
                     step={flowStep}
                     playKey={playKey}
@@ -346,7 +356,7 @@ export function ArchLessonPlayer({
               </span>
             ) : (
               <span>
-                <i className="lg lg-focal" /> thành phần trọng tâm của mẫu
+                <i className="lg lg-focal" /> thành phần trọng tâm
               </span>
             )}
           </div>
@@ -486,7 +496,7 @@ export function ArchLessonPlayer({
                     {l.related.map((r, i) => (
                       <span key={r}>
                         {i > 0 && ", "}
-                        <Link href={`/architecture/${r}`}>
+                        <Link href={`${course.base}/${r}`}>
                           {r.replace(/-/g, " ")}
                         </Link>
                       </span>
@@ -520,15 +530,15 @@ export function ArchLessonPlayer({
               </button>
             ) : next ? (
               <Link
-                href={`/architecture/${next.slug}`}
+                href={`${course.base}/${next.slug}`}
                 className="btn btn-green"
               >
                 <span className="ellipsis">Bài tiếp: {next.name}</span>
                 <IconArrowRight size={13} />
               </Link>
             ) : (
-              <Link href="/architecture" className="btn btn-green">
-                Hoàn thành khoá kiến trúc 🎉
+              <Link href={course.base} className="btn btn-green">
+                Hoàn thành {course.doneLabel} 🎉
               </Link>
             )}
           </div>
@@ -563,7 +573,7 @@ export function ArchLessonPlayer({
           </ul>
           {prev && (
             <p className="prev-link">
-              <Link href={`/architecture/${prev.slug}`}>← {prev.name}</Link>
+              <Link href={`${course.base}/${prev.slug}`}>← {prev.name}</Link>
             </p>
           )}
         </section>
