@@ -4,13 +4,15 @@
  */
 
 import { ARCH_GROUPS, ARCH_LESSONS } from "./arch";
+import { KAFKA_GROUPS, KAFKA_LESSONS } from "./kafka";
 import { CATEGORY_INFO } from "./meta";
 import { ML_GROUPS, ML_LESSONS } from "./ml/lessons";
 import { SD_GROUPS, SD_LESSONS } from "./sd";
 import { NAV_INDEX } from "./nav";
 
 /** Sổ đăng ký các khoá học — dùng cho sidebar, header, tìm kiếm, sitemap. */
-export type CourseId = "patterns" | "architecture" | "system-design" | "ml";
+export type CourseId =
+  "patterns" | "architecture" | "system-design" | "kafka" | "ml";
 
 export interface CourseItem {
   slug: string;
@@ -113,6 +115,31 @@ export const COURSES: Record<CourseId, Course> = {
       progressKey: `sd:${l.slug}`,
     })),
   },
+  kafka: {
+    id: "kafka",
+    title: "Apache Kafka",
+    short: "Nền tảng streaming",
+    tagline:
+      "12 bài Kafka từ partition, consumer group tới replication, exactly-once và các mẫu dùng thực tế.",
+    overview: "/kafka",
+    cheatsheet: "/kafka/cheatsheet",
+    languages: "TypeScript · Java",
+    groups: (["core", "reliability", "patterns"] as const).map((g) => ({
+      id: `kafka-${g}`,
+      label: KAFKA_GROUPS[g].vi,
+      color: `var(--cat-kafka-${g})`,
+    })),
+    items: KAFKA_LESSONS.map((l, i) => ({
+      slug: l.slug,
+      name: l.name,
+      viName: l.viName,
+      group: `kafka-${l.group}`,
+      intent: l.intent,
+      num: String(i + 1).padStart(2, "0"),
+      href: `/kafka/${l.slug}`,
+      progressKey: `kafka:${l.slug}`,
+    })),
+  },
   ml: {
     id: "ml",
     title: "Machine Learning",
@@ -143,12 +170,13 @@ export const COURSES: Record<CourseId, Course> = {
 
 /**
  * Thứ tự hiển thị: 01 Design Patterns · 02 Architecture Patterns · 03 System Design ·
- * Machine Learning luôn đứng cuối.
+ * 04 Apache Kafka · Machine Learning luôn đứng cuối.
  */
 export const COURSE_LIST = [
   COURSES.patterns,
   COURSES.architecture,
   COURSES["system-design"],
+  COURSES.kafka,
   COURSES.ml,
 ];
 
@@ -158,13 +186,14 @@ export function courseFromPath(path: string): Course {
   if (seg === "ml") return COURSES.ml;
   if (seg === "architecture") return COURSES.architecture;
   if (seg === "system-design") return COURSES["system-design"];
+  if (seg === "kafka") return COURSES.kafka;
   return COURSES.patterns;
 }
 
 /** Slug bài học đang mở, nếu có. */
 export function lessonFromPath(path: string): string | null {
   const m = path.match(
-    /^\/(?:patterns|architecture|system-design|ml)\/([^/]+)$/,
+    /^\/(?:patterns|architecture|system-design|kafka|ml)\/([^/]+)$/,
   );
   return m && m[1] !== "cheatsheet" ? m[1] : null;
 }

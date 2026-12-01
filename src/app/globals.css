@@ -31,6 +31,7 @@
   --mint: #dff0de;
   --rose: #f8d5cf;
   --rose-ink: #8f2a22;
+  --sky: #d3e4f4;
   --rust: #d0683a;
   --rust-tint: rgba(208, 104, 58, 0.12);
   --node: #fbf7f1;
@@ -58,6 +59,9 @@
   --cat-sd-blocks: #5fae57;
   --cat-sd-data: #7c63d0;
   --cat-sd-cases: #e8834d;
+  --cat-kafka-core: #5fae57;
+  --cat-kafka-reliability: #7c63d0;
+  --cat-kafka-patterns: #e8834d;
 
   /* Màu gói tin trong sơ đồ kiến trúc */
   --hop-request: #d0683a;
@@ -99,6 +103,7 @@
   --mint: #22361f;
   --rose: #4a2622;
   --rose-ink: #f6cfc7;
+  --sky: #22394d;
   --rust: #e8834d;
   --rust-tint: rgba(232, 131, 77, 0.14);
   --node: #2a2622;

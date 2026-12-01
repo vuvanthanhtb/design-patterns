@@ -5,6 +5,7 @@
 
 import type { MetadataRoute } from "next";
 import { ARCH_LESSONS } from "@/data/arch";
+import { KAFKA_LESSONS } from "@/data/kafka";
 import { ML_LESSONS } from "@/data/ml";
 import { SD_LESSONS } from "@/data/sd";
 import { PATTERNS } from "@/data/patterns";
@@ -39,6 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    { url: absoluteUrl("/kafka"), changeFrequency: "monthly", priority: 0.9 },
+    {
+      url: absoluteUrl("/kafka/cheatsheet"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     { url: absoluteUrl("/ml"), changeFrequency: "monthly", priority: 0.9 },
     {
       url: absoluteUrl("/ml/cheatsheet"),
@@ -67,6 +74,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
       images: [absoluteUrl(`/system-design/${l.slug}/og.png`)],
+    })),
+    ...KAFKA_LESSONS.map((l) => ({
+      url: absoluteUrl(`/kafka/${l.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      images: [absoluteUrl(`/kafka/${l.slug}/og.png`)],
     })),
     ...ML_LESSONS.map((l) => ({
       url: absoluteUrl(`/ml/${l.slug}`),

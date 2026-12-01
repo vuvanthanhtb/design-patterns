@@ -1490,9 +1490,29 @@ kbd {
 .course-grid {
   list-style: none;
   display: grid;
-  /* 4 khoá → lưới 2 × 2 */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+}
+/* 5 khoá → 2 cột; khoá lẻ cuối cùng (ML) trải hết hàng, ảnh bên trái */
+@media (min-width: 1200px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .course-grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .course-grid > li:last-child:nth-child(odd) .course-card {
+    flex-direction: row;
+  }
+  .course-grid > li:last-child:nth-child(odd) .course-thumb {
+    flex: 0 0 50%;
+    height: 300px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .course-grid > li:last-child:nth-child(odd) .course-body {
+    align-self: center;
+  }
 }
 .course-card {
   display: flex;
@@ -2117,13 +2137,13 @@ kbd {
 }
 .iso-hero {
   position: relative;
-  height: 420px;
+  height: 500px;
 }
 .iso-hero-stage {
   position: absolute;
   left: 50%;
-  top: 82%;
-  width: 260px;
+  top: 86%;
+  width: 290px;
   height: 150px;
   transform-style: preserve-3d;
   transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-38deg);
@@ -2142,20 +2162,26 @@ kbd {
 .slab-1 {
   --z: 95px;
   --c: var(--green);
-  inset: 10px 18px 10px 18px;
+  inset: 8px 12px;
   animation-delay: -2.5s;
 }
 .slab-2 {
   --z: 190px;
   --c: var(--orange);
-  inset: 20px 36px 20px 36px;
+  inset: 16px 24px;
   animation-delay: -1.2s;
 }
 .slab-3 {
   --z: 285px;
-  --c: var(--rose);
-  inset: 30px 54px 30px 54px;
+  --c: var(--sky);
+  inset: 24px 36px;
   animation-delay: -3.6s;
+}
+.slab-4 {
+  --z: 380px;
+  --c: var(--rose);
+  inset: 32px 48px;
+  animation-delay: -0.6s;
 }
 @keyframes slab-float {
   0%,
@@ -2172,9 +2198,10 @@ kbd {
   transform: translateZ(var(--h));
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* Chữ sát mép trước của tấm để tấm phía trên không che mất */
+  justify-content: flex-end;
   gap: 4px;
-  padding: 0 18px;
+  padding: 0 18px 14px;
   background: var(--c);
   border: 2px solid var(--ink);
   border-radius: 10px;
@@ -2183,6 +2210,11 @@ kbd {
 .slab-top b {
   font-size: 17px;
   font-weight: 800;
+  white-space: nowrap;
+}
+/* Tấm trên cùng hẹp nhất */
+.slab-4 .slab-top b {
+  font-size: 14px;
 }
 .slab-top span {
   font-size: 10.5px;
@@ -2295,6 +2327,24 @@ kbd {
 }
 .dot.cat-sd-cases {
   background: var(--cat-sd-cases);
+}
+.chip-cat.cat-kafka-core {
+  background: var(--green);
+}
+.chip-cat.cat-kafka-reliability {
+  background: var(--violet);
+}
+.chip-cat.cat-kafka-patterns {
+  background: var(--orange);
+}
+.dot.cat-kafka-core {
+  background: var(--cat-kafka-core);
+}
+.dot.cat-kafka-reliability {
+  background: var(--cat-kafka-reliability);
+}
+.dot.cat-kafka-patterns {
+  background: var(--cat-kafka-patterns);
 }
 
 .arch {

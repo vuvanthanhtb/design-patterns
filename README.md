@@ -1,6 +1,6 @@
-# Học trực quan — Design Patterns, Kiến trúc, System Design & Machine Learning
+# Học trực quan — Design Patterns, Kiến trúc, System Design, Kafka & Machine Learning
 
-Bốn khoá học lập trình tương tác bằng **sơ đồ động**, viết bằng Next.js 16 + TypeScript.
+Năm khoá học lập trình tương tác bằng **sơ đồ động**, viết bằng Next.js 16 + TypeScript.
 Toàn bộ nội dung là dữ liệu ghi cứng trong mã nguồn (không gọi API), mọi trang được prerender tĩnh.
 
 | #   | Khoá                                    | Bài | Ngôn ngữ code mẫu             | Biểu đồ động                                                   |
@@ -8,10 +8,11 @@ Toàn bộ nội dung là dữ liệu ghi cứng trong mã nguồn (không gọi
 | 01  | `/patterns` — Design Patterns (GoF)     | 23  | TypeScript, Java              | Sơ đồ lớp UML + sơ đồ tuần tự chạy từng thông điệp             |
 | 02  | `/architecture` — Architecture Patterns | 14  | TypeScript, Java              | Sơ đồ hệ thống: request, sự kiện, lỗi chạy qua từng thành phần |
 | 03  | `/system-design` — System Design        | 12  | TypeScript, Java              | Sơ đồ hệ thống: request, sao chép, lỗi mạng chạy qua từng máy  |
-| 04  | `/ml` — Machine Learning cơ bản         | 11  | Python (NumPy + scikit-learn) | Mô phỏng huấn luyện: đường hồi quy, vùng quyết định, cụm       |
+| 04  | `/kafka` — Apache Kafka                 | 12  | TypeScript, Java              | Sơ đồ cụm Kafka: bản ghi, ack, rebalance, failover từng bước   |
+| 05  | `/ml` — Machine Learning cơ bản         | 11  | Python (NumPy + scikit-learn) | Mô phỏng huấn luyện: đường hồi quy, vùng quyết định, cụm       |
 
-Mỗi khoá có trang tổng quan (`/patterns`, `/architecture`, `/ml`) và trang cheatsheet tra cứu nhanh
-(`/cheatsheet`, `/architecture/cheatsheet`, `/system-design/cheatsheet`, `/ml/cheatsheet`).
+Mỗi khoá có trang tổng quan (`/patterns`, `/architecture`, `/system-design`, `/kafka`, `/ml`) và trang cheatsheet tra cứu nhanh
+(`/cheatsheet`, `/architecture/cheatsheet`, `/system-design/cheatsheet`, `/kafka/cheatsheet`, `/ml/cheatsheet`).
 Machine Learning luôn là khoá cuối cùng trong danh sách.
 
 ## Bắt đầu nhanh
@@ -25,7 +26,7 @@ npm run dev               # http://localhost:3000
 
 | Lệnh                      | Việc                                                                      |
 | ------------------------- | ------------------------------------------------------------------------- |
-| `npm run build` / `start` | Build production (148 trang tĩnh) và chạy                                 |
+| `npm run build` / `start` | Build production (177 trang tĩnh) và chạy                                 |
 | `npm run lint`            | ESLint                                                                    |
 | `npm run typecheck`       | Kiểm tra kiểu TypeScript                                                  |
 | `npm run format`          | Định dạng toàn bộ mã nguồn bằng Prettier (`format:check` để chỉ kiểm tra) |
@@ -34,7 +35,7 @@ npm run dev               # http://localhost:3000
 ## Giao diện bài học
 
 Phong cách _lesson player_ (lấy cảm hứng từ designed-to-scale.vercel.app), mặc định theme tối:
-sidebar bên trái liệt kê 4 khoá học thành từng thẻ riêng, sân khấu sơ đồ ở giữa, panel kể chuyện
+sidebar bên trái liệt kê 5 khoá học thành từng thẻ riêng, sân khấu sơ đồ ở giữa, panel kể chuyện
 từng bước bên phải, stepper "Trong bài này" ở dưới.
 
 - **2D / 3D**: mọi sơ đồ có bản 2D (mặc định mỗi khi vào bài) và bản 3D bật bằng công tắc trên sân khấu.
@@ -93,7 +94,26 @@ src/data/sd/code/*.ts                 code TS + Java + output đã chạy thật
 src/app/system-design/                tổng quan, bài học, cheatsheet, ảnh chia sẻ
 ```
 
-## Khoá 04 — Machine Learning cơ bản (11 bài)
+## Khoá 04 — Apache Kafka (12 bài)
+
+- Nền tảng: Topic & Partition · Producer (partitioner, batching) · Consumer Group · Offset Commit.
+- Độ tin cậy: Replication & ISR · Acks & Idempotent Producer · Transactions & Exactly-once ·
+  Retention & Log Compaction.
+- Ứng dụng thực tế: Kafka Streams (cửa sổ thời gian) · Retry Topics & DLQ · Outbox + CDC · Schema Registry.
+
+Cùng trình phát với khoá Kiến trúc và System Design (2D, sa bàn 3D, phóng to). Code TypeScript + Java không
+cần broker thật: mỗi bài mô phỏng đúng cơ chế bên trong của Kafka trong một tiến trình (hash key → partition,
+sticky partitioner, rebalance theo range, high watermark và bầu leader trong ISR, PID + sequence, epoch
+fencing và `read_committed`, compaction với tombstone, stream-time + grace, retry có độ trễ, đọc WAL,
+kiểm tra tương thích BACKWARD), nên output luôn tất định.
+
+```
+src/data/kafka/{core,reliability,patterns}.ts   nội dung + sơ đồ + luồng chạy của 12 bài
+src/data/kafka/code/*.ts                         code TS + Java + output đã chạy thật
+src/app/kafka/                                   tổng quan, bài học, cheatsheet, ảnh chia sẻ
+```
+
+## Khoá 05 — Machine Learning cơ bản (11 bài)
 
 Gradient Descent · Linear Regression · Logistic Regression · k-NN · Naive Bayes · Decision Tree ·
 Random Forest · SVM · Perceptron & MLP · K-Means · PCA.
@@ -118,7 +138,8 @@ Mỗi bài: Vấn đề → Ý tưởng & công thức → **mô phỏng từng 
 npm run verify:examples
 ```
 
-Chạy lại 49 cặp ví dụ TypeScript + Java (23 Design Patterns + 14 Architecture + 12 System Design) và 11 ví dụ Python,
+Chạy lại 61 cặp ví dụ TypeScript + Java (23 Design Patterns + 14 Architecture + 12 System Design + 12 Kafka)
+và 11 ví dụ Python,
 rồi so với output đã lưu trong dữ liệu. Cần Node ≥ 22.18 (chạy trực tiếp file `.ts`), JDK ≥ 21 và
 `python3` có `numpy` + `scikit-learn`; thiếu Java hoặc Python thì phần tương ứng được bỏ qua kèm cảnh báo.
 
@@ -126,7 +147,7 @@ rồi so với output đã lưu trong dữ liệu. Cần Node ≥ 22.18 (chạy 
 
 ```
 src/
-  app/                              App Router: trang chủ, 3 khoá, cheatsheet, sitemap, robots, manifest
+  app/                              App Router: trang chủ, 5 khoá, cheatsheet, sitemap, robots, manifest
     <khoá>/[slug]/page.tsx          trang bài học (prerender bằng generateStaticParams)
     <khoá>/[slug]/og.png/route.tsx  ảnh chia sẻ của từng bài
   proxy.ts                          trả HTTP 404 thật cho slug không tồn tại
@@ -137,8 +158,10 @@ src/
     arch/{app,distributed,data}.ts                Architecture: nội dung + sơ đồ + luồng chạy
     arch/code/<slug>.ts                           code TS + Java + output
     sd/{blocks,data,cases}.ts, sd/code/<slug>.ts  System Design: nội dung + code TS/Java + output
+    kafka/{core,reliability,patterns}.ts          Kafka: nội dung + sơ đồ + luồng chạy
+    kafka/code/<slug>.ts                          code TS + Java + output
     ml/lessons.ts, ml/code/<slug>.ts              Machine Learning: nội dung + code Python + output
-    courses.ts                                    danh sách và thứ tự 4 khoá học
+    courses.ts                                    danh sách và thứ tự 5 khoá học
   lib/
     site.ts                         cấu hình SEO dùng chung (xem mục SEO)
     geometry.ts                     đo hộp UML, định tuyến đường vuông góc bo góc
@@ -179,13 +202,13 @@ SITE_URL=https://your-domain.com docker compose up -d --build
   (vi-VN + x-default), Open Graph và Twitter **đồng bộ** cho mọi trang; `fitTitle()` giữ title ≤ 65 ký tự,
   `fitDescription()` giữ description ≤ 160 ký tự. Ngày cập nhật nội dung đặt ở `SITE.updated`
   (dùng cho `lastmod` của sitemap và `dateModified`).
-- Ảnh chia sẻ 1200×630 sinh bằng code cho trang chủ, 4 trang tổng quan, 4 cheatsheet và từng bài
-  (60 ảnh `/<khoá>/<slug>/og.png`, render sẵn lúc build, mỗi ảnh có `og:image:alt` riêng).
+- Ảnh chia sẻ 1200×630 sinh bằng code cho trang chủ, 5 trang tổng quan, 5 cheatsheet và từng bài
+  (72 ảnh `/<khoá>/<slug>/og.png`, render sẵn lúc build, mỗi ảnh có `og:image:alt` riêng).
   Font JetBrains Mono có dấu tiếng Việt nằm trong `src/assets/fonts` (giấy phép OFL).
-- `sitemap.xml` (69 URL, có `lastmod` và ảnh), `robots.txt`, `manifest.webmanifest`, `icon.svg`.
+- `sitemap.xml` (83 URL, có `lastmod` và ảnh), `robots.txt`, `manifest.webmanifest`, `icon.svg`.
 - JSON-LD schema.org:
   - Trang chủ: `WebSite` + `Organization` + danh sách khoá học.
-  - 4 trang tổng quan: `Course` với `provider` là Organization.
+  - 5 trang tổng quan: `Course` với `provider` là Organization.
   - Cheatsheet: `ItemList`.
   - Từng bài: `LearningResource` + `SoftwareSourceCode` cho code TypeScript / Java / Python.
   - Mọi trang con đều có `BreadcrumbList`.

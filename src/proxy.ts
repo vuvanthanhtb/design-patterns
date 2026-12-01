@@ -10,7 +10,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Để slug sai trả đúng HTTP 404, kiểm tra slug ở đây — trước khi render.
  *
  * Proxy không nên import module dùng chung, nên danh sách slug được ghi cứng.
- * Giữ đồng bộ với src/data/{creational,structural,behavioral}.ts, src/data/arch/*.ts, src/data/sd/*.ts và src/data/ml/lessons.ts.
+ * Giữ đồng bộ với src/data/{creational,structural,behavioral}.ts, src/data/arch/*.ts, src/data/sd/*.ts, src/data/kafka/*.ts và src/data/ml/lessons.ts.
  */
 const PATTERN_SLUGS = new Set([
   "factory-method",
@@ -72,6 +72,22 @@ const SD_SLUGS = new Set([
   "chat-system",
 ]);
 
+const KAFKA_SLUGS = new Set([
+  "cheatsheet", // trang tĩnh /kafka/cheatsheet
+  "topic-partition",
+  "producer",
+  "consumer-group",
+  "offset-commit",
+  "replication-isr",
+  "acks-idempotence",
+  "transactions",
+  "log-compaction",
+  "kafka-streams",
+  "retry-dlq",
+  "outbox-cdc",
+  "schema-registry",
+]);
+
 const ML_SLUGS = new Set([
   "cheatsheet", // trang tĩnh /ml/cheatsheet
   "gradient-descent",
@@ -99,7 +115,9 @@ export function proxy(request: NextRequest) {
         ? ARCH_SLUGS
         : course === "system-design"
           ? SD_SLUGS
-          : PATTERN_SLUGS;
+          : course === "kafka"
+            ? KAFKA_SLUGS
+            : PATTERN_SLUGS;
   if (!known.has(slug) && !RESERVED.has(slug)) {
     // Rewrite tới một đường dẫn không có route → Next render not-found với status 404
     return NextResponse.rewrite(new URL("/__not-found", request.url));
@@ -111,6 +129,7 @@ export const config = {
     "/patterns/:slug",
     "/architecture/:slug",
     "/system-design/:slug",
+    "/kafka/:slug",
     "/ml/:slug",
   ],
 };

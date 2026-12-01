@@ -42,6 +42,9 @@ const CAT_BG: Record<string, string> = {
   "sd-blocks": C.green,
   "sd-data": C.violet,
   "sd-cases": C.orange,
+  "kafka-core": C.green,
+  "kafka-reliability": C.violet,
+  "kafka-patterns": C.orange,
 };
 
 interface OgProps {

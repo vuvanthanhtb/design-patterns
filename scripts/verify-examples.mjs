@@ -48,8 +48,8 @@ for (const file of readdirSync(dir)
     `${okTs ? "✓" : "✗"} ts  ${hasJava ? (okJava ? "✓" : "✗") : "-"} java  ${slug}`,
   );
 }
-// ── Khoá Architecture Patterns và System Design: TypeScript + Java (cùng định dạng với Design Patterns)
-for (const course of ["arch", "sd"]) {
+// ── Khoá Architecture Patterns, System Design và Kafka: TypeScript + Java (cùng định dạng với Design Patterns)
+for (const course of ["arch", "sd", "kafka"]) {
   const archDir = join(
     import.meta.dirname,
     "..",

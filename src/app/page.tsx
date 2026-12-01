@@ -11,6 +11,7 @@ import { Plot } from "@/components/ml/Plot";
 import { UmlDiagram } from "@/components/UmlDiagram";
 import { ARCH_LESSONS } from "@/data/arch";
 import { COURSE_LIST } from "@/data/courses";
+import { KAFKA_LESSONS } from "@/data/kafka";
 import { PATTERNS } from "@/data/patterns";
 import { SD_LESSONS } from "@/data/sd";
 import { buildViz } from "@/lib/ml/viz";
@@ -72,6 +73,15 @@ export default function Home() {
         diagram={SD_LESSONS.find((l) => l.slug === "news-feed")!.diagram}
         id="home-sd"
         title="Sơ đồ News Feed"
+      />
+    ),
+    kafka: (
+      <ArchDiagram
+        diagram={
+          KAFKA_LESSONS.find((l) => l.slug === "consumer-group")!.diagram
+        }
+        id="home-kafka"
+        title="Sơ đồ Consumer Group"
       />
     ),
     ml: (
