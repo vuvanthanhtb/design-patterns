@@ -6,13 +6,14 @@
 import { ARCH_GROUPS, ARCH_LESSONS } from "./arch";
 import { KAFKA_GROUPS, KAFKA_LESSONS } from "./kafka";
 import { CATEGORY_INFO } from "./meta";
+import { REDIS_GROUPS, REDIS_LESSONS } from "./redis";
 import { ML_GROUPS, ML_LESSONS } from "./ml/lessons";
 import { SD_GROUPS, SD_LESSONS } from "./sd";
 import { NAV_INDEX } from "./nav";
 
 /** Sổ đăng ký các khoá học — dùng cho sidebar, header, tìm kiếm, sitemap. */
 export type CourseId =
-  "patterns" | "architecture" | "system-design" | "kafka" | "ml";
+  "patterns" | "architecture" | "system-design" | "kafka" | "redis" | "ml";
 
 export interface CourseItem {
   slug: string;
@@ -140,6 +141,31 @@ export const COURSES: Record<CourseId, Course> = {
       progressKey: `kafka:${l.slug}`,
     })),
   },
+  redis: {
+    id: "redis",
+    title: "Redis",
+    short: "Kho dữ liệu trong RAM",
+    tagline:
+      "12 bài Redis từ kiểu dữ liệu, persistence tới Sentinel, Cluster và các mẫu cache, khoá phân tán.",
+    overview: "/redis",
+    cheatsheet: "/redis/cheatsheet",
+    languages: "TypeScript · Java",
+    groups: (["core", "ha", "patterns"] as const).map((g) => ({
+      id: `redis-${g}`,
+      label: REDIS_GROUPS[g].vi,
+      color: `var(--cat-redis-${g})`,
+    })),
+    items: REDIS_LESSONS.map((l, i) => ({
+      slug: l.slug,
+      name: l.name,
+      viName: l.viName,
+      group: `redis-${l.group}`,
+      intent: l.intent,
+      num: String(i + 1).padStart(2, "0"),
+      href: `/redis/${l.slug}`,
+      progressKey: `redis:${l.slug}`,
+    })),
+  },
   ml: {
     id: "ml",
     title: "Machine Learning",
@@ -170,13 +196,14 @@ export const COURSES: Record<CourseId, Course> = {
 
 /**
  * Thứ tự hiển thị: 01 Design Patterns · 02 Architecture Patterns · 03 System Design ·
- * 04 Apache Kafka · Machine Learning luôn đứng cuối.
+ * 04 Apache Kafka · 05 Redis · Machine Learning luôn đứng cuối.
  */
 export const COURSE_LIST = [
   COURSES.patterns,
   COURSES.architecture,
   COURSES["system-design"],
   COURSES.kafka,
+  COURSES.redis,
   COURSES.ml,
 ];
 
@@ -187,13 +214,14 @@ export function courseFromPath(path: string): Course {
   if (seg === "architecture") return COURSES.architecture;
   if (seg === "system-design") return COURSES["system-design"];
   if (seg === "kafka") return COURSES.kafka;
+  if (seg === "redis") return COURSES.redis;
   return COURSES.patterns;
 }
 
 /** Slug bài học đang mở, nếu có. */
 export function lessonFromPath(path: string): string | null {
   const m = path.match(
-    /^\/(?:patterns|architecture|system-design|kafka|ml)\/([^/]+)$/,
+    /^\/(?:patterns|architecture|system-design|kafka|redis|ml)\/([^/]+)$/,
   );
   return m && m[1] !== "cheatsheet" ? m[1] : null;
 }

@@ -45,6 +45,9 @@ const CAT_BG: Record<string, string> = {
   "kafka-core": C.green,
   "kafka-reliability": C.violet,
   "kafka-patterns": C.orange,
+  "redis-core": C.green,
+  "redis-ha": C.violet,
+  "redis-patterns": C.orange,
 };
 
 interface OgProps {

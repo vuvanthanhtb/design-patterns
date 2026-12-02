@@ -1,4 +1,4 @@
-# Học trực quan — Design Patterns, Kiến trúc, System Design, Kafka & Machine Learning
+# Học trực quan — Design Patterns, Kiến trúc, System Design, Kafka, Redis & Machine Learning
 
 Năm khoá học lập trình tương tác bằng **sơ đồ động**, viết bằng Next.js 16 + TypeScript.
 Toàn bộ nội dung là dữ liệu ghi cứng trong mã nguồn (không gọi API), mọi trang được prerender tĩnh.
@@ -9,10 +9,11 @@ Toàn bộ nội dung là dữ liệu ghi cứng trong mã nguồn (không gọi
 | 02  | `/architecture` — Architecture Patterns | 14  | TypeScript, Java              | Sơ đồ hệ thống: request, sự kiện, lỗi chạy qua từng thành phần |
 | 03  | `/system-design` — System Design        | 12  | TypeScript, Java              | Sơ đồ hệ thống: request, sao chép, lỗi mạng chạy qua từng máy  |
 | 04  | `/kafka` — Apache Kafka                 | 12  | TypeScript, Java              | Sơ đồ cụm Kafka: bản ghi, ack, rebalance, failover từng bước   |
-| 05  | `/ml` — Machine Learning cơ bản         | 11  | Python (NumPy + scikit-learn) | Mô phỏng huấn luyện: đường hồi quy, vùng quyết định, cụm       |
+| 05  | `/redis` — Redis                        | 12  | TypeScript, Java              | Sơ đồ lệnh, sao chép, failover, slot cluster từng bước         |
+| 06  | `/ml` — Machine Learning cơ bản         | 11  | Python (NumPy + scikit-learn) | Mô phỏng huấn luyện: đường hồi quy, vùng quyết định, cụm       |
 
-Mỗi khoá có trang tổng quan (`/patterns`, `/architecture`, `/system-design`, `/kafka`, `/ml`) và trang cheatsheet tra cứu nhanh
-(`/cheatsheet`, `/architecture/cheatsheet`, `/system-design/cheatsheet`, `/kafka/cheatsheet`, `/ml/cheatsheet`).
+Mỗi khoá có trang tổng quan (`/patterns`, `/architecture`, `/system-design`, `/kafka`, `/redis`, `/ml`) và trang cheatsheet tra cứu nhanh
+(`/cheatsheet`, `/architecture/cheatsheet`, `/system-design/cheatsheet`, `/kafka/cheatsheet`, `/redis/cheatsheet`, `/ml/cheatsheet`).
 Machine Learning luôn là khoá cuối cùng trong danh sách.
 
 ## Bắt đầu nhanh
@@ -26,7 +27,7 @@ npm run dev               # http://localhost:3000
 
 | Lệnh                      | Việc                                                                      |
 | ------------------------- | ------------------------------------------------------------------------- |
-| `npm run build` / `start` | Build production (177 trang tĩnh) và chạy                                 |
+| `npm run build` / `start` | Build production (206 trang tĩnh) và chạy                                 |
 | `npm run lint`            | ESLint                                                                    |
 | `npm run typecheck`       | Kiểm tra kiểu TypeScript                                                  |
 | `npm run format`          | Định dạng toàn bộ mã nguồn bằng Prettier (`format:check` để chỉ kiểm tra) |
@@ -35,7 +36,7 @@ npm run dev               # http://localhost:3000
 ## Giao diện bài học
 
 Phong cách _lesson player_ (lấy cảm hứng từ designed-to-scale.vercel.app), mặc định theme tối:
-sidebar bên trái liệt kê 5 khoá học thành từng thẻ riêng, sân khấu sơ đồ ở giữa, panel kể chuyện
+sidebar bên trái liệt kê 6 khoá học thành từng thẻ riêng, sân khấu sơ đồ ở giữa, panel kể chuyện
 từng bước bên phải, stepper "Trong bài này" ở dưới.
 
 - **2D / 3D**: mọi sơ đồ có bản 2D (mặc định mỗi khi vào bài) và bản 3D bật bằng công tắc trên sân khấu.
@@ -113,7 +114,25 @@ src/data/kafka/code/*.ts                         code TS + Java + output đã ch
 src/app/kafka/                                   tổng quan, bài học, cheatsheet, ảnh chia sẻ
 ```
 
-## Khoá 05 — Machine Learning cơ bản (11 bài)
+## Khoá 05 — Redis (12 bài)
+
+- Nền tảng: Data Types · Event Loop & Pipelining · Transactions & Lua · TTL & Eviction.
+- Bền vững & mở rộng: Persistence (RDB & AOF) · Replication · Sentinel · Redis Cluster.
+- Ứng dụng thực tế: Cache-Aside · Distributed Lock · Rate Limiter · Pub/Sub & Streams.
+
+Cùng trình phát với khoá Kiến trúc, System Design và Kafka. Code TypeScript + Java không cần Redis thật: mỗi
+bài mô phỏng cơ chế bên trong (WRONGTYPE, event loop xen kẽ lệnh, WATCH theo phiên bản key, xoá lười + lấy mẫu
+active expire, LRU/LFU, fsync always/everysec/no, PSYNC với backlog, SDOWN → ODOWN → bầu leader, CRC16 hash slot
+và MOVED, khoá NX chống stampede, token + Lua + fencing, cửa sổ cố định vs Sorted Set, PEL + XAUTOCLAIM), nên
+output luôn tất định.
+
+```
+src/data/redis/{core,ha,patterns}.ts   nội dung + sơ đồ + luồng chạy của 12 bài
+src/data/redis/code/*.ts               code TS + Java + output đã chạy thật
+src/app/redis/                         tổng quan, bài học, cheatsheet, ảnh chia sẻ
+```
+
+## Khoá 06 — Machine Learning cơ bản (11 bài)
 
 Gradient Descent · Linear Regression · Logistic Regression · k-NN · Naive Bayes · Decision Tree ·
 Random Forest · SVM · Perceptron & MLP · K-Means · PCA.
@@ -138,16 +157,18 @@ Mỗi bài: Vấn đề → Ý tưởng & công thức → **mô phỏng từng 
 npm run verify:examples
 ```
 
-Chạy lại 61 cặp ví dụ TypeScript + Java (23 Design Patterns + 14 Architecture + 12 System Design + 12 Kafka)
-và 11 ví dụ Python,
-rồi so với output đã lưu trong dữ liệu. Cần Node ≥ 22.18 (chạy trực tiếp file `.ts`), JDK ≥ 21 và
-`python3` có `numpy` + `scikit-learn`; thiếu Java hoặc Python thì phần tương ứng được bỏ qua kèm cảnh báo.
+Chạy lại 73 cặp ví dụ TypeScript + Java (23 Design Patterns + 14 Architecture + 12 System Design + 12 Kafka
+
+- 12 Redis)
+  và 11 ví dụ Python,
+  rồi so với output đã lưu trong dữ liệu. Cần Node ≥ 22.18 (chạy trực tiếp file `.ts`), JDK ≥ 21 và
+  `python3` có `numpy` + `scikit-learn`; thiếu Java hoặc Python thì phần tương ứng được bỏ qua kèm cảnh báo.
 
 ## Cấu trúc mã nguồn
 
 ```
 src/
-  app/                              App Router: trang chủ, 5 khoá, cheatsheet, sitemap, robots, manifest
+  app/                              App Router: trang chủ, 6 khoá, cheatsheet, sitemap, robots, manifest
     <khoá>/[slug]/page.tsx          trang bài học (prerender bằng generateStaticParams)
     <khoá>/[slug]/og.png/route.tsx  ảnh chia sẻ của từng bài
   proxy.ts                          trả HTTP 404 thật cho slug không tồn tại
@@ -160,8 +181,9 @@ src/
     sd/{blocks,data,cases}.ts, sd/code/<slug>.ts  System Design: nội dung + code TS/Java + output
     kafka/{core,reliability,patterns}.ts          Kafka: nội dung + sơ đồ + luồng chạy
     kafka/code/<slug>.ts                          code TS + Java + output
+    redis/{core,ha,patterns}.ts, redis/code/      Redis: nội dung + code TS/Java + output
     ml/lessons.ts, ml/code/<slug>.ts              Machine Learning: nội dung + code Python + output
-    courses.ts                                    danh sách và thứ tự 5 khoá học
+    courses.ts                                    danh sách và thứ tự 6 khoá học
   lib/
     site.ts                         cấu hình SEO dùng chung (xem mục SEO)
     geometry.ts                     đo hộp UML, định tuyến đường vuông góc bo góc
@@ -203,9 +225,9 @@ SITE_URL=https://your-domain.com docker compose up -d --build
   `fitDescription()` giữ description ≤ 160 ký tự. Ngày cập nhật nội dung đặt ở `SITE.updated`
   (dùng cho `lastmod` của sitemap và `dateModified`).
 - Ảnh chia sẻ 1200×630 sinh bằng code cho trang chủ, 5 trang tổng quan, 5 cheatsheet và từng bài
-  (72 ảnh `/<khoá>/<slug>/og.png`, render sẵn lúc build, mỗi ảnh có `og:image:alt` riêng).
+  (84 ảnh `/<khoá>/<slug>/og.png`, render sẵn lúc build, mỗi ảnh có `og:image:alt` riêng).
   Font JetBrains Mono có dấu tiếng Việt nằm trong `src/assets/fonts` (giấy phép OFL).
-- `sitemap.xml` (83 URL, có `lastmod` và ảnh), `robots.txt`, `manifest.webmanifest`, `icon.svg`.
+- `sitemap.xml` (97 URL, có `lastmod` và ảnh), `robots.txt`, `manifest.webmanifest`, `icon.svg`.
 - JSON-LD schema.org:
   - Trang chủ: `WebSite` + `Organization` + danh sách khoá học.
   - 5 trang tổng quan: `Course` với `provider` là Organization.

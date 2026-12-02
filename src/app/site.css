@@ -1493,7 +1493,7 @@ kbd {
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
-/* 5 khoá → 2 cột; khoá lẻ cuối cùng (ML) trải hết hàng, ảnh bên trái */
+/* ≥ 1200px → 2 cột; nếu số khoá lẻ thì khoá cuối (ML) trải hết hàng, ảnh bên trái */
 @media (min-width: 1200px) {
   .course-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2160,28 +2160,34 @@ kbd {
   --z: 0px;
 }
 .slab-1 {
-  --z: 95px;
+  --z: 80px;
   --c: var(--green);
   inset: 8px 12px;
   animation-delay: -2.5s;
 }
 .slab-2 {
-  --z: 190px;
+  --z: 160px;
   --c: var(--orange);
   inset: 16px 24px;
   animation-delay: -1.2s;
 }
 .slab-3 {
-  --z: 285px;
+  --z: 240px;
   --c: var(--sky);
   inset: 24px 36px;
   animation-delay: -3.6s;
 }
 .slab-4 {
-  --z: 380px;
-  --c: var(--rose);
+  --z: 320px;
+  --c: var(--lemon);
   inset: 32px 48px;
   animation-delay: -0.6s;
+}
+.slab-5 {
+  --z: 400px;
+  --c: var(--rose);
+  inset: 40px 60px;
+  animation-delay: -4.4s;
 }
 @keyframes slab-float {
   0%,
@@ -2213,12 +2219,18 @@ kbd {
   white-space: nowrap;
 }
 /* Tấm trên cùng hẹp nhất */
-.slab-4 .slab-top b {
+.slab-5 .slab-top b {
   font-size: 14px;
 }
 .slab-top span {
   font-size: 10.5px;
   color: var(--ink-2);
+  white-space: nowrap;
+}
+/* Hai tấm trên cùng hẹp hơn: thu nhỏ dòng phụ để không xuống dòng */
+.slab-4 .slab-top span,
+.slab-5 .slab-top span {
+  font-size: 9.5px;
 }
 :root[data-theme="dark"] .slab-top {
   color: var(--ink);
@@ -2345,6 +2357,24 @@ kbd {
 }
 .dot.cat-kafka-patterns {
   background: var(--cat-kafka-patterns);
+}
+.chip-cat.cat-redis-core {
+  background: var(--green);
+}
+.chip-cat.cat-redis-ha {
+  background: var(--violet);
+}
+.chip-cat.cat-redis-patterns {
+  background: var(--orange);
+}
+.dot.cat-redis-core {
+  background: var(--cat-redis-core);
+}
+.dot.cat-redis-ha {
+  background: var(--cat-redis-ha);
+}
+.dot.cat-redis-patterns {
+  background: var(--cat-redis-patterns);
 }
 
 .arch {

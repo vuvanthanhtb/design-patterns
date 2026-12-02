@@ -13,6 +13,7 @@ import { ARCH_LESSONS } from "@/data/arch";
 import { COURSE_LIST } from "@/data/courses";
 import { KAFKA_LESSONS } from "@/data/kafka";
 import { PATTERNS } from "@/data/patterns";
+import { REDIS_LESSONS } from "@/data/redis";
 import { SD_LESSONS } from "@/data/sd";
 import { buildViz } from "@/lib/ml/viz";
 import { ORGANIZATION, SITE, absoluteUrl, pageMetadata } from "@/lib/site";
@@ -82,6 +83,13 @@ export default function Home() {
         }
         id="home-kafka"
         title="Sơ đồ Consumer Group"
+      />
+    ),
+    redis: (
+      <ArchDiagram
+        diagram={REDIS_LESSONS.find((l) => l.slug === "cluster")!.diagram}
+        id="home-redis"
+        title="Sơ đồ Redis Cluster"
       />
     ),
     ml: (

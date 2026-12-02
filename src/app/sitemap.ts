@@ -9,6 +9,7 @@ import { KAFKA_LESSONS } from "@/data/kafka";
 import { ML_LESSONS } from "@/data/ml";
 import { SD_LESSONS } from "@/data/sd";
 import { PATTERNS } from "@/data/patterns";
+import { REDIS_LESSONS } from "@/data/redis";
 import { absoluteUrl, SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -46,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    { url: absoluteUrl("/redis"), changeFrequency: "monthly", priority: 0.9 },
+    {
+      url: absoluteUrl("/redis/cheatsheet"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     { url: absoluteUrl("/ml"), changeFrequency: "monthly", priority: 0.9 },
     {
       url: absoluteUrl("/ml/cheatsheet"),
@@ -80,6 +87,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
       images: [absoluteUrl(`/kafka/${l.slug}/og.png`)],
+    })),
+    ...REDIS_LESSONS.map((l) => ({
+      url: absoluteUrl(`/redis/${l.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      images: [absoluteUrl(`/redis/${l.slug}/og.png`)],
     })),
     ...ML_LESSONS.map((l) => ({
       url: absoluteUrl(`/ml/${l.slug}`),
