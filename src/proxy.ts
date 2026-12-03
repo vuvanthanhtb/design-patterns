@@ -10,7 +10,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * Để slug sai trả đúng HTTP 404, kiểm tra slug ở đây — trước khi render.
  *
  * Proxy không nên import module dùng chung, nên danh sách slug được ghi cứng.
- * Giữ đồng bộ với src/data/{creational,structural,behavioral}.ts, src/data/arch/*.ts, src/data/sd/*.ts, src/data/kafka/*.ts, src/data/redis/*.ts và src/data/ml/lessons.ts.
+ * Giữ đồng bộ với src/data/{creational,structural,behavioral}.ts, src/data/arch/*.ts, src/data/sd/*.ts, src/data/kafka/*.ts, src/data/redis/*.ts, src/data/sql/*.ts và src/data/ml/lessons.ts.
  */
 const PATTERN_SLUGS = new Set([
   "factory-method",
@@ -104,6 +104,22 @@ const REDIS_SLUGS = new Set([
   "streams",
 ]);
 
+const SQL_SLUGS = new Set([
+  "cheatsheet", // trang tĩnh /sql/cheatsheet
+  "b-tree-index",
+  "composite-index",
+  "joins",
+  "query-planner",
+  "wal-recovery",
+  "isolation-levels",
+  "mvcc",
+  "locks-deadlock",
+  "normalization",
+  "n-plus-one",
+  "pagination",
+  "partitioning",
+]);
+
 const ML_SLUGS = new Set([
   "cheatsheet", // trang tĩnh /ml/cheatsheet
   "gradient-descent",
@@ -135,7 +151,9 @@ export function proxy(request: NextRequest) {
             ? KAFKA_SLUGS
             : course === "redis"
               ? REDIS_SLUGS
-              : PATTERN_SLUGS;
+              : course === "sql"
+                ? SQL_SLUGS
+                : PATTERN_SLUGS;
   if (!known.has(slug) && !RESERVED.has(slug)) {
     // Rewrite tới một đường dẫn không có route → Next render not-found với status 404
     return NextResponse.rewrite(new URL("/__not-found", request.url));
@@ -149,6 +167,7 @@ export const config = {
     "/system-design/:slug",
     "/kafka/:slug",
     "/redis/:slug",
+    "/sql/:slug",
     "/ml/:slug",
   ],
 };

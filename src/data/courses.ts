@@ -7,13 +7,20 @@ import { ARCH_GROUPS, ARCH_LESSONS } from "./arch";
 import { KAFKA_GROUPS, KAFKA_LESSONS } from "./kafka";
 import { CATEGORY_INFO } from "./meta";
 import { REDIS_GROUPS, REDIS_LESSONS } from "./redis";
+import { SQL_GROUPS, SQL_LESSONS } from "./sql";
 import { ML_GROUPS, ML_LESSONS } from "./ml/lessons";
 import { SD_GROUPS, SD_LESSONS } from "./sd";
 import { NAV_INDEX } from "./nav";
 
 /** Sổ đăng ký các khoá học — dùng cho sidebar, header, tìm kiếm, sitemap. */
 export type CourseId =
-  "patterns" | "architecture" | "system-design" | "kafka" | "redis" | "ml";
+  | "patterns"
+  | "architecture"
+  | "system-design"
+  | "kafka"
+  | "redis"
+  | "sql"
+  | "ml";
 
 export interface CourseItem {
   slug: string;
@@ -166,6 +173,31 @@ export const COURSES: Record<CourseId, Course> = {
       progressKey: `redis:${l.slug}`,
     })),
   },
+  sql: {
+    id: "sql",
+    title: "SQL",
+    short: "Cơ sở dữ liệu quan hệ",
+    tagline:
+      "12 bài SQL từ chỉ mục B+Tree, JOIN, query planner tới giao dịch, MVCC, deadlock và phân vùng dữ liệu.",
+    overview: "/sql",
+    cheatsheet: "/sql/cheatsheet",
+    languages: "TypeScript · Java",
+    groups: (["query", "tx", "design"] as const).map((g) => ({
+      id: `sql-${g}`,
+      label: SQL_GROUPS[g].vi,
+      color: `var(--cat-sql-${g})`,
+    })),
+    items: SQL_LESSONS.map((l, i) => ({
+      slug: l.slug,
+      name: l.name,
+      viName: l.viName,
+      group: `sql-${l.group}`,
+      intent: l.intent,
+      num: String(i + 1).padStart(2, "0"),
+      href: `/sql/${l.slug}`,
+      progressKey: `sql:${l.slug}`,
+    })),
+  },
   ml: {
     id: "ml",
     title: "Machine Learning",
@@ -196,7 +228,7 @@ export const COURSES: Record<CourseId, Course> = {
 
 /**
  * Thứ tự hiển thị: 01 Design Patterns · 02 Architecture Patterns · 03 System Design ·
- * 04 Apache Kafka · 05 Redis · Machine Learning luôn đứng cuối.
+ * 04 Apache Kafka · 05 Redis · 06 SQL · Machine Learning luôn đứng cuối.
  */
 export const COURSE_LIST = [
   COURSES.patterns,
@@ -204,6 +236,7 @@ export const COURSE_LIST = [
   COURSES["system-design"],
   COURSES.kafka,
   COURSES.redis,
+  COURSES.sql,
   COURSES.ml,
 ];
 
@@ -215,13 +248,14 @@ export function courseFromPath(path: string): Course {
   if (seg === "system-design") return COURSES["system-design"];
   if (seg === "kafka") return COURSES.kafka;
   if (seg === "redis") return COURSES.redis;
+  if (seg === "sql") return COURSES.sql;
   return COURSES.patterns;
 }
 
 /** Slug bài học đang mở, nếu có. */
 export function lessonFromPath(path: string): string | null {
   const m = path.match(
-    /^\/(?:patterns|architecture|system-design|kafka|redis|ml)\/([^/]+)$/,
+    /^\/(?:patterns|architecture|system-design|kafka|redis|sql|ml)\/([^/]+)$/,
   );
   return m && m[1] !== "cheatsheet" ? m[1] : null;
 }

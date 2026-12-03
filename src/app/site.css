@@ -2137,12 +2137,12 @@ kbd {
 }
 .iso-hero {
   position: relative;
-  height: 500px;
+  height: 540px;
 }
 .iso-hero-stage {
   position: absolute;
   left: 50%;
-  top: 86%;
+  top: 88%;
   width: 290px;
   height: 150px;
   transform-style: preserve-3d;
@@ -2162,31 +2162,37 @@ kbd {
 .slab-1 {
   --z: 80px;
   --c: var(--green);
-  inset: 8px 12px;
+  inset: 7px 10px;
   animation-delay: -2.5s;
 }
 .slab-2 {
   --z: 160px;
   --c: var(--orange);
-  inset: 16px 24px;
+  inset: 14px 20px;
   animation-delay: -1.2s;
 }
 .slab-3 {
   --z: 240px;
   --c: var(--sky);
-  inset: 24px 36px;
+  inset: 21px 30px;
   animation-delay: -3.6s;
 }
 .slab-4 {
   --z: 320px;
   --c: var(--lemon);
-  inset: 32px 48px;
+  inset: 28px 40px;
   animation-delay: -0.6s;
 }
 .slab-5 {
   --z: 400px;
+  --c: var(--teal);
+  inset: 35px 50px;
+  animation-delay: -1.9s;
+}
+.slab-6 {
+  --z: 480px;
   --c: var(--rose);
-  inset: 40px 60px;
+  inset: 42px 60px;
   animation-delay: -4.4s;
 }
 @keyframes slab-float {
@@ -2218,8 +2224,9 @@ kbd {
   font-weight: 800;
   white-space: nowrap;
 }
-/* Tấm trên cùng hẹp nhất */
-.slab-5 .slab-top b {
+/* Hai tấm trên cùng hẹp nhất */
+.slab-5 .slab-top b,
+.slab-6 .slab-top b {
   font-size: 14px;
 }
 .slab-top span {
@@ -2227,9 +2234,10 @@ kbd {
   color: var(--ink-2);
   white-space: nowrap;
 }
-/* Hai tấm trên cùng hẹp hơn: thu nhỏ dòng phụ để không xuống dòng */
+/* Các tấm phía trên hẹp hơn: thu nhỏ dòng phụ để không xuống dòng */
 .slab-4 .slab-top span,
-.slab-5 .slab-top span {
+.slab-5 .slab-top span,
+.slab-6 .slab-top span {
   font-size: 9.5px;
 }
 :root[data-theme="dark"] .slab-top {
@@ -2375,6 +2383,24 @@ kbd {
 }
 .dot.cat-redis-patterns {
   background: var(--cat-redis-patterns);
+}
+.chip-cat.cat-sql-query {
+  background: var(--green);
+}
+.chip-cat.cat-sql-tx {
+  background: var(--violet);
+}
+.chip-cat.cat-sql-design {
+  background: var(--orange);
+}
+.dot.cat-sql-query {
+  background: var(--cat-sql-query);
+}
+.dot.cat-sql-tx {
+  background: var(--cat-sql-tx);
+}
+.dot.cat-sql-design {
+  background: var(--cat-sql-design);
 }
 
 .arch {

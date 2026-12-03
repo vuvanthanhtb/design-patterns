@@ -48,6 +48,9 @@ const CAT_BG: Record<string, string> = {
   "redis-core": C.green,
   "redis-ha": C.violet,
   "redis-patterns": C.orange,
+  "sql-query": C.green,
+  "sql-tx": C.violet,
+  "sql-design": C.orange,
 };
 
 interface OgProps {

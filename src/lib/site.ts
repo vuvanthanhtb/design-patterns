@@ -16,11 +16,11 @@ const rawUrl =
 
 export const SITE = {
   name: "Học trực quan",
-  title: "Học trực quan: Patterns, Kiến trúc, Hệ thống, Kafka, Redis, ML",
+  title: "Học trực quan: GoF, Kiến trúc, Hệ thống, Kafka, Redis, SQL, ML",
   description:
-    "6 khoá học bằng sơ đồ động: 23 mẫu GoF, 14 mẫu kiến trúc, 12 bài System Design, 12 bài Kafka, 12 bài Redis, 11 thuật toán ML. Code TS, Java, Python.",
+    "7 khoá học bằng sơ đồ động: 23 mẫu GoF, 14 mẫu kiến trúc, 12 bài System Design, 12 bài Kafka, 12 bài Redis, 12 bài SQL, 11 thuật toán ML. Code TS, Java, Python.",
   /** Ngày cập nhật nội dung — dùng cho sitemap và dateModified. */
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   url: rawUrl.replace(/\/+$/, ""),
   locale: "vi_VN",
   language: "vi",
@@ -49,6 +49,10 @@ export const SITE = {
     "redis",
     "redis cluster",
     "cache",
+    "sql",
+    "cơ sở dữ liệu",
+    "database index",
+    "postgresql",
     "machine learning",
     "học máy",
     "scikit-learn",

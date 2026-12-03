@@ -75,7 +75,7 @@ export default function MlOverview() {
       <JsonLd data={structuredData} />
       <section className="card hero">
         <p className="crumb">
-          Khoá học 06 · {ML_LESSONS.length} bài · Python (NumPy + scikit-learn)
+          Khoá học 07 · {ML_LESSONS.length} bài · Python (NumPy + scikit-learn)
         </p>
         <h1>
           Học <mark>Machine Learning</mark> bằng mô phỏng

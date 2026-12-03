@@ -15,6 +15,7 @@ import { KAFKA_LESSONS } from "@/data/kafka";
 import { PATTERNS } from "@/data/patterns";
 import { REDIS_LESSONS } from "@/data/redis";
 import { SD_LESSONS } from "@/data/sd";
+import { SQL_LESSONS } from "@/data/sql";
 import { buildViz } from "@/lib/ml/viz";
 import { ORGANIZATION, SITE, absoluteUrl, pageMetadata } from "@/lib/site";
 
@@ -90,6 +91,13 @@ export default function Home() {
         diagram={REDIS_LESSONS.find((l) => l.slug === "cluster")!.diagram}
         id="home-redis"
         title="Sơ đồ Redis Cluster"
+      />
+    ),
+    sql: (
+      <ArchDiagram
+        diagram={SQL_LESSONS.find((l) => l.slug === "joins")!.diagram}
+        id="home-sql"
+        title="Sơ đồ thuật toán JOIN"
       />
     ),
     ml: (
